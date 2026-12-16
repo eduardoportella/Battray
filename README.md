@@ -4,7 +4,7 @@
 
 **Português** · [English](README.en.md)
 
-Mostra na bandeja do Windows a bateria do mouse **Logitech PRO X Superlight 2** e do teclado **AULA F75**, sem precisar do G HUB nem do driver da AULA.
+Fork do Battray voltado ao mouse **Redragon M917-PRO** e ao teclado **Redragon K707-RGB-PRO**, para consultar a carga na bandeja do Windows sem depender do software do fabricante. A leitura do K707 foi confirmada em um teste (83%); o suporte ao mouse ainda é experimental.
 
 ![Ícones da bandeja em cada estado](docs/img/tray-icons.png)
 
@@ -28,26 +28,40 @@ Há também uma versão de terminal, que lê uma vez e sai:
 
 ```
 > Battray-cli.exe
-Superlight 2: 89% (descarregando)
-AULA F75: 88% (descarregando)
+M917 Pro: 89% (descarregando)
+K707 Pro: 88% (descarregando)
 ```
 
 ## Dispositivos compatíveis
 
 | Dispositivo | Conexão | USB (VID:PID) |
 |---|---|---|
-| Logitech PRO X Superlight 2 | receptor LIGHTSPEED | `046D:C547` |
-| Logitech PRO X Superlight 2 | cabo USB | `046D:C094` |
-| AULA F75 | dongle 2.4 GHz | `3554:FA09` |
+| Redragon K707-RGB-PRO | dongle 2.4 GHz | `3554:FA09` |
+| Redragon M917-PRO (receptor identificado no teste) | dongle 2.4 GHz | `25A7:FA7C` |
+| Redragon M917-PRO (ID relatado para M917 GB Pro) | dongle 2.4 GHz | `3554:F5D5` |
+| Redragon M917-PRO (ID relatado para M917 GB Pro) | cabo USB | `3554:F55E` |
 
-O F75 só é lido com a chave em **2.4 GHz**. Os modos Bluetooth e cabo não são suportados. Outros modelos das mesmas marcas não foram testados.
+Bluetooth e teclado diretamente no cabo não são suportados nesta versão. Esses IDs podem ser compartilhados com outros modelos; por isso, o fork destina-se a um setup com apenas os dois periféricos indicados. O código dos providers originais está preservado.
+
+## Diagnóstico no Windows
+
+Com os dispositivos acordados e com os receptores conectados, feche os programas da Redragon e qualquer Battray já aberto. Rode:
+
+```powershell
+dotnet run --project Battray.Cli -- --list-hid
+$env:BATTRAY_DEBUG = '1'
+dotnet run --project Battray.Cli
+Remove-Item Env:BATTRAY_DEBUG
+```
+
+O primeiro comando apenas lista IDs e tamanhos dos relatórios; o segundo teste registra o tráfego dos comandos de leitura de bateria. Compare os percentuais com a indicação do software oficial.
 
 ## Compilar
 
 Você precisa do Windows 64 bits e do [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ```powershell
-git clone https://github.com/dellabeneta/Battray.git
+git clone https://github.com/eduardoportella/Battray.git
 cd Battray
 dotnet publish Battray.Tray -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist
 dotnet publish Battray.Cli -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist
@@ -67,12 +81,11 @@ Para abrir mesmo assim, clique em **Mais informações** e depois em **Executar 
 
 **Um ícone fica cinza logo depois do login.** O dispositivo provavelmente está dormindo ou o dongle ainda não respondeu. O Battray tenta de novo a cada 5 segundos, até 12 vezes, e depois a cada 2 minutos.
 
-**O F75 para em 99% no cabo.** É como o teclado informa a carga. No nosso teste, ele só passou a 100% depois de tirar e recolocar o cabo.
-
 **Não vejo os ícones.** O Windows 11 esconde ícones novos na setinha `^`. Arraste-os para a barra de tarefas para deixá-los sempre visíveis.
 
 ## Documentação
 
+- [Adaptação Redragon e validação](docs/redragon.md).
 - [Protocolo de bateria do AULA F75](docs/protocolo-aula-f75.md): como a leitura foi descoberta e o formato das mensagens.
 - [Guia de desenvolvimento](docs/desenvolvimento.md): organização do código e como adicionar um dispositivo.
 
@@ -80,4 +93,4 @@ Para abrir mesmo assim, clique em **Mais informações** e depois em **Executar 
 
 [MIT](LICENSE). A leitura USB usa a biblioteca [HidSharp](https://www.nuget.org/packages/HidSharp), de licença Apache 2.0.
 
-Projeto independente, sem vínculo com a Logitech ou a AULA. As marcas pertencem aos seus donos.
+Fork de [dellabeneta/Battray](https://github.com/dellabeneta/Battray), projeto independente e sem vínculo com a Redragon. As marcas pertencem aos seus donos.

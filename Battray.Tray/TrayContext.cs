@@ -49,8 +49,8 @@ internal sealed class TrayContext : ApplicationContext
         // Ordem de criação = ordem na bandeja (mouse à esquerda, teclado à direita).
         (IBatteryProvider, DeviceKind)[] devices =
         [
-            (new LogitechProvider(), DeviceKind.Mouse),
-            (new AulaProvider(), DeviceKind.Keyboard),
+            (new RedragonM917Provider(), DeviceKind.Mouse),
+            (new RedragonK707Provider(), DeviceKind.Keyboard),
         ];
         foreach (var (p, kind) in devices)
         {

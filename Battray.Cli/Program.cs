@@ -1,10 +1,16 @@
 ﻿using Battray.Providers;
 
+if (args is ["--list-hid"])
+{
+    HidDiagnostics.ListDevices();
+    return;
+}
+
 // Lista de módulos. Para suportar um novo dispositivo, basta adicionar aqui.
 IBatteryProvider[] providers =
 [
-    new LogitechProvider(),
-    new AulaProvider(),
+    new RedragonM917Provider(),
+    new RedragonK707Provider(),
 ];
 
 foreach (var provider in providers)

@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Battray.ProtocolTests" />
     <PackageReference Include="HidSharp" Version="2.6.4" />
   </ItemGroup>
 

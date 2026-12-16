@@ -4,7 +4,7 @@
 
 [Português](README.md) · **English**
 
-Shows the battery level of the **Logitech PRO X Superlight 2** mouse and the **AULA F75** keyboard in the Windows system tray, without G HUB or the AULA driver.
+Battray fork targeting the **Redragon M917-PRO** mouse and **Redragon K707-RGB-PRO** keyboard, showing their charge in the Windows system tray without the vendor app. An initial K707 hardware read returned 83%; mouse support remains experimental.
 
 ![Tray icons in each state](docs/img/tray-icons.png)
 
@@ -30,26 +30,40 @@ There is also a terminal version, which reads once and exits:
 
 ```
 > Battray-cli.exe
-Superlight 2: 89% (descarregando)
-AULA F75: 88% (descarregando)
+M917 Pro: 89% (descarregando)
+K707 Pro: 88% (descarregando)
 ```
 
 ## Supported devices
 
 | Device | Connection | USB (VID:PID) |
 |---|---|---|
-| Logitech PRO X Superlight 2 | LIGHTSPEED receiver | `046D:C547` |
-| Logitech PRO X Superlight 2 | USB cable | `046D:C094` |
-| AULA F75 | 2.4 GHz dongle | `3554:FA09` |
+| Redragon K707-RGB-PRO | 2.4 GHz dongle | `3554:FA09` |
+| Redragon M917-PRO (receiver identified during testing) | 2.4 GHz dongle | `25A7:FA7C` |
+| Redragon M917-PRO (IDs reported for M917 GB Pro) | 2.4 GHz dongle | `3554:F5D5` |
+| Redragon M917-PRO (IDs reported for M917 GB Pro) | USB cable | `3554:F55E` |
 
-The F75 is only read with its switch set to **2.4 GHz**. Bluetooth and wired modes are not supported. Other models from the same brands have not been tested.
+Bluetooth and direct USB cable polling for the keyboard are not supported. These IDs can be shared with other models, so this fork targets a setup using only the two peripherals listed. The original providers remain in the source tree.
+
+## Diagnostics
+
+Close the vendor applications and any running instance of Battray. With the devices awake and the dongles connected, run:
+
+```powershell
+dotnet run --project Battray.Cli -- --list-hid
+$env:BATTRAY_DEBUG = '1'
+dotnet run --project Battray.Cli
+Remove-Item Env:BATTRAY_DEBUG
+```
+
+Compare the reported battery levels with the vendor app.
 
 ## Build
 
 You need 64-bit Windows and the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ```powershell
-git clone https://github.com/dellabeneta/Battray.git
+git clone https://github.com/eduardoportella/Battray.git
 cd Battray
 dotnet publish Battray.Tray -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist
 dotnet publish Battray.Cli -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist
@@ -69,12 +83,11 @@ To open it anyway, click **More info** and then **Run anyway**. If you would rat
 
 **An icon stays gray right after login.** The device is probably asleep, or the dongle has not answered yet. Battray tries again every 5 seconds, up to 12 times, and then every 2 minutes.
 
-**The F75 stops at 99% while plugged in.** That is how the keyboard reports its charge. In our test it only moved to 100% after the cable was unplugged and plugged back in.
-
 **I can't see the icons.** Windows 11 hides new icons behind the `^` arrow. Drag them to the taskbar to keep them visible.
 
 ## Documentation
 
+- [Redragon adaptation and validation](docs/redragon.md) (Portuguese).
 - [AULA F75 battery protocol](docs/aula-f75-protocol.md): how the reading was found, and the message format.
 - [Development guide](docs/development.md): code layout and how to add a device.
 
@@ -82,4 +95,4 @@ To open it anyway, click **More info** and then **Run anyway**. If you would rat
 
 [MIT](LICENSE). USB access uses the [HidSharp](https://www.nuget.org/packages/HidSharp) library, licensed under Apache 2.0.
 
-Independent project, not affiliated with Logitech or AULA. Trademarks belong to their owners.
+Fork of [dellabeneta/Battray](https://github.com/dellabeneta/Battray); independent project not affiliated with Redragon. Trademarks belong to their owners.
