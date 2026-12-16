@@ -35,7 +35,8 @@ public static class HidDiagnostics
                     $"input={d.GetMaxInputReportLength()} output={d.GetMaxOutputReportLength()} " +
                     $"feature={d.GetMaxFeatureReportLength()} " +
                     $"inIDs={string.Join(",", descriptor.InputReports.Select(r => r.ReportID.ToString("X2")))} " +
-                    $"outIDs={string.Join(",", descriptor.OutputReports.Select(r => r.ReportID.ToString("X2")))}");
+                    $"outIDs={string.Join(",", descriptor.OutputReports.Select(r => r.ReportID.ToString("X2")))} " +
+                    $"featureIDs={string.Join(",", descriptor.FeatureReports.Select(r => r.ReportID.ToString("X2")))}");
             }
             catch (Exception e)
             {

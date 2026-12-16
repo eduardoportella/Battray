@@ -4,7 +4,7 @@
 
 [Português](README.md) · **English**
 
-Battray fork targeting the **Redragon M917-PRO** mouse and **Redragon K707-RGB-PRO** keyboard, showing their charge in the Windows system tray without the vendor app. Support is experimental pending testing on the actual hardware.
+Battray fork targeting the **Redragon M917-PRO** mouse and **Redragon K707-RGB-PRO** keyboard, showing their charge in the Windows system tray without the vendor app. An initial K707 hardware read returned 83%; mouse support remains experimental.
 
 ![Tray icons in each state](docs/img/tray-icons.png)
 
@@ -39,6 +39,7 @@ K707 Pro: 88% (descarregando)
 | Device | Connection | USB (VID:PID) |
 |---|---|---|
 | Redragon K707-RGB-PRO | 2.4 GHz dongle | `3554:FA09` |
+| Redragon M917-PRO (receiver identified during testing) | 2.4 GHz dongle | `25A7:FA7C` |
 | Redragon M917-PRO (IDs reported for M917 GB Pro) | 2.4 GHz dongle | `3554:F5D5` |
 | Redragon M917-PRO (IDs reported for M917 GB Pro) | USB cable | `3554:F55E` |
 

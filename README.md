@@ -4,7 +4,7 @@
 
 **Português** · [English](README.en.md)
 
-Fork do Battray voltado ao mouse **Redragon M917-PRO** e ao teclado **Redragon K707-RGB-PRO**, para consultar a carga na bandeja do Windows sem depender do software do fabricante. O suporte é experimental e precisa ser validado nos dispositivos físicos.
+Fork do Battray voltado ao mouse **Redragon M917-PRO** e ao teclado **Redragon K707-RGB-PRO**, para consultar a carga na bandeja do Windows sem depender do software do fabricante. A leitura do K707 foi confirmada em um teste (83%); o suporte ao mouse ainda é experimental.
 
 ![Ícones da bandeja em cada estado](docs/img/tray-icons.png)
 
@@ -37,6 +37,7 @@ K707 Pro: 88% (descarregando)
 | Dispositivo | Conexão | USB (VID:PID) |
 |---|---|---|
 | Redragon K707-RGB-PRO | dongle 2.4 GHz | `3554:FA09` |
+| Redragon M917-PRO (receptor identificado no teste) | dongle 2.4 GHz | `25A7:FA7C` |
 | Redragon M917-PRO (ID relatado para M917 GB Pro) | dongle 2.4 GHz | `3554:F5D5` |
 | Redragon M917-PRO (ID relatado para M917 GB Pro) | cabo USB | `3554:F55E` |
 
